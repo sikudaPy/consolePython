@@ -1,0 +1,7 @@
+requests
+gtts
+cryptography
+Pillow
+geopy
+pandas
+pyglet
