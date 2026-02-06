@@ -1,5 +1,4 @@
 import time
-import os
 import multiprocessing
 
 def print_fib(number: int):

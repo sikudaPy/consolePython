@@ -1,15 +1,4 @@
-# import threading
-# def hello_from_thread():
-#     print(f'Привет от потока {threading.current_thread()}!')
-
-# hello_thread = threading.Thread(target=hello_from_thread)
-# hello_thread.start()
-# total_threads = threading.active_count()
-# thread_name = threading.current_thread().name
-# print(f'В данный момент Python выполняет {total_threads} поток(ов)')
-# print(f'Имя текущего потока {thread_name}')
-# hello_thread.join()
-
+import multiprocessing
 import time
 import threading
 
@@ -24,27 +13,39 @@ def print_fib(number: int) -> None:
         
     print(f'fib({number}) равно {fib(number)}')
 
-def fibs_no_threading():
-    print_fib(40)
-    print_fib(41)
+def fibs_no_threading(num_no: int):
+    print_fib(num_no)
+    print_fib(num_no + 1)
 
+num = 33
 start = time.time()
-fibs_no_threading()
+fibs_no_threading(num)
 end = time.time()
 duration = end - start
-print(f'Время работы {duration:.4f} с.')
+print(f'Однопоточное вычисление заняло  {duration:.4f} с.')
 
 
-def fibs_with_threads():
-    fortieth_thread = threading.Thread(target=print_fib, args=(40,))
-    forty_first_thread = threading.Thread(target=print_fib, args=(41,))
-    fortieth_thread.start()
-    forty_first_thread.start()
-    fortieth_thread.join()
-    forty_first_thread.join()
+def fibs_with_threads(num_th: int):
+    thread1 = threading.Thread(target=print_fib, args=(num_th,))
+    thread2 = threading.Thread(target=print_fib, args=(num_th + 1,))
+    thread1.start()
+    thread2.start()
+    thread1.join()
+    thread2.join()
 
 start_threads = time.time()
-fibs_with_threads()
+fibs_with_threads(num)
 end_threads = time.time()
 print(f'Многопоточное вычисление заняло {end_threads - start_threads:.4f} с.')
+
+start_threads = time.time()
+fortieth_thread = multiprocessing.Process(target=print_fib, args=(num,))
+forty_first_thread = multiprocessing.Process(target=print_fib, args=(num+1,))
+fortieth_thread.start()
+forty_first_thread.start()
+fortieth_thread.join()
+forty_first_thread.join()
+end_threads = time.time()
+print(f'Многопроцессорное вычисление заняло {end_threads - start_threads:.4f} с.')
+
 

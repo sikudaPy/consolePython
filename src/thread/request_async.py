@@ -6,6 +6,12 @@ def read_example() -> None:
     response = requests.get('https://blog.sikuda.ru')
     print(response.status_code)
 
+sync_start = time.time()
+read_example()
+read_example()
+sync_end = time.time()
+print(f'Однопоточное выполнение заняло{sync_end - sync_start:.4f} с.')
+
 thread_1 = threading.Thread(target=read_example)
 thread_2 = threading.Thread(target=read_example)
 thread_start = time.time()
