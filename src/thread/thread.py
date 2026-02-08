@@ -36,6 +36,7 @@ def fibs_with_threads(num_th: int):
 start_threads = time.time()
 fibs_with_threads(num)
 end_threads = time.time()
+#нет эффекта
 print(f'Многопоточное вычисление заняло {end_threads - start_threads:.4f} с.')
 
 start_threads = time.time()
@@ -46,6 +47,7 @@ forty_first_thread.start()
 fortieth_thread.join()
 forty_first_thread.join()
 end_threads = time.time()
+#есть эффект
 print(f'Многопроцессорное вычисление заняло {end_threads - start_threads:.4f} с.')
 
 
