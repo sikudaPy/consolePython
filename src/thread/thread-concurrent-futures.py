@@ -1,6 +1,5 @@
 #from concurrent.futures import ThreadPoolExecutor
 import time
-import threading
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 
 def print_fib(number: int) -> None:
@@ -29,16 +28,12 @@ duration = end - start
 print(f'Однопоточное вычисление заняло  {duration:.4f} с.')
 
 
-def fibs_with_threads(num_th: int):
-    thread1 = threading.Thread(target=print_fib, args=(num_th,))
-    thread2 = threading.Thread(target=print_fib, args=(num_th + 1,))
-    thread1.start()
-    thread2.start()
-    thread1.join()
-    thread2.join()
-
-
 start_threads = time.time()
+#хрень которая работает так-же
+# computation_data = [num, num+1]
+# with ThreadPoolExecutor(max_workers=8) as executor:
+#     list(executor.map(print_fib, computation_data))
+
 with ThreadPoolExecutor(max_workers=8) as executor:
     future1 = executor.submit(print_fib, num)
     future2 = executor.submit(print_fib, num+1)
